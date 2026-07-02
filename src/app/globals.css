@@ -1,26 +1,219 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f5f7f2;
+  --foreground: #11212f;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-sans: "Geist", "Geist Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", "Geist Mono Fallback", ui-monospace, SFMono-Regular, Menlo,
+    monospace;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Geist", "Geist Fallback", ui-sans-serif, system-ui, sans-serif;
+}
+
+button,
+textarea {
+  font: inherit;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+
+  body {
+    background: #ffffff;
+    color: #000000;
+  }
+
+  html,
+  body,
+  main {
+    min-height: auto !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+
+  main > :not(.print-report) {
+    display: none !important;
+  }
+
+  .print-report {
+    display: block !important;
+  }
+
+  .report-page {
+    box-sizing: border-box;
+    border: 1px solid #cfcfcf;
+    padding: 5mm 7mm;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 8.5pt;
+    line-height: 1.18;
+    color: #000000;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .report-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    align-items: flex-start;
+  }
+
+  .report-brand {
+    margin: 0;
+    color: #17446b;
+    font-size: 16pt;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .report-subbrand {
+    margin: 2px 0 0;
+    color: #374151;
+    font-size: 7.4pt;
+    font-weight: 700;
+  }
+
+  .report-meta {
+    min-width: 170px;
+    text-align: right;
+    font-size: 7.4pt;
+  }
+
+  .report-meta p {
+    margin: 0 0 2px;
+  }
+
+  .report-title {
+    margin-top: 5mm;
+    text-align: center;
+  }
+
+  .report-title h1 {
+    margin: 0;
+    font-size: 12pt;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+  }
+
+  .report-title p {
+    margin: 2px 0 0;
+    font-size: 8pt;
+    font-style: italic;
+  }
+
+  .report-lines {
+    margin-top: 3.5mm;
+    display: grid;
+    gap: 3px;
+  }
+
+  .report-lines div {
+    display: grid;
+    grid-template-columns: 34mm 1fr;
+    border-bottom: 1px dotted #444444;
+    padding-bottom: 1px;
+  }
+
+  .report-lines span {
+    font-weight: 700;
+  }
+
+  .report-section-title {
+    margin: 3mm 0 1.5mm;
+    font-size: 8.8pt;
+    font-weight: 800;
+    text-transform: uppercase;
+  }
+
+  .report-paragraph {
+    margin: 0;
+    text-align: justify;
+  }
+
+  .report-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 2.5mm;
+    font-size: 7.6pt;
+  }
+
+  .report-table th,
+  .report-table td {
+    border: 1px solid #9ca3af;
+    padding: 3px 4px;
+    vertical-align: top;
+  }
+
+  .report-table th {
+    background: #eef2f5;
+    font-weight: 800;
+    text-align: left;
+  }
+
+  .report-table.compact th,
+  .report-table.compact td {
+    padding: 2.5px 3px;
+    font-size: 6.9pt;
+  }
+
+  .report-two-column {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5mm;
+  }
+
+  .report-list {
+    margin: 0;
+    padding-left: 16px;
+  }
+
+  .report-list li {
+    margin-bottom: 2px;
+  }
+
+  .report-signatures {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8mm;
+    margin-top: 4mm;
+  }
+
+  .report-signatures div {
+    border-top: 1px dotted #333333;
+    padding-top: 5px;
+  }
+
+  .report-signatures p {
+    margin: 0;
+    font-weight: 800;
+  }
+
+  .report-signatures span {
+    display: block;
+    margin-top: 2px;
+    color: #4b5563;
+    font-size: 8.5pt;
+  }
+
+  .report-footer {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 3mm;
+    font-size: 7.4pt;
+  }
 }
